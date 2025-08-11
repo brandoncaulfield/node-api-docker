@@ -6,7 +6,7 @@ const port = process.env.PORT || 8080;
 
 app.get("/", (req, res) => {
   res.send({
-    message: "Here's your response from the node.js 🐳 container",
+    message: "Here's your response from the node.js 🐳 container. Bienvenido",
   });
 });
 
@@ -25,6 +25,11 @@ app.get("/test", (req, res) => {
   }
 });
 
+app.get('/ping', (req, res) => res.json({ pong: true }));
+
+app.get('/saludo',(req, res) => res.json({msg:'Hola Mundo!'}));
+
 app.listen(port, () => {
   console.log(`Hi there, I'm listening on port http://localhost:${port}`);
 });
+
